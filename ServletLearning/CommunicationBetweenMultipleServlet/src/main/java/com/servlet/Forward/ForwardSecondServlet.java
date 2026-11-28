@@ -18,7 +18,7 @@ public class ForwardSecondServlet extends HttpServlet {
         System.out.println("Before Control in Second Servlet");
         PrintWriter printWriter=res.getWriter();
 
-        printWriter.println("<H2>This Response if from Second Servlet</<H2>");
+        printWriter.println("<H2>This Response if from Second Servlet</H2>");
 
 
         System.out.println("After Control in Second Servlet");

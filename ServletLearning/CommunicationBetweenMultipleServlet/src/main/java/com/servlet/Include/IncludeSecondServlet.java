@@ -18,7 +18,7 @@ public class IncludeSecondServlet extends HttpServlet {
 
         PrintWriter printWriter=res.getWriter();
 
-        printWriter.println("<H2>This Response if from Second Servlet</<H2>");
+        printWriter.println("<H2>This Response if from Second Servlet</H2>");
 
     }
 }
