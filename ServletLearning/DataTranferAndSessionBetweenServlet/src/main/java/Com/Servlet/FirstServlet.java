@@ -36,6 +36,8 @@ public class FirstServlet extends HttpServlet {
         - 2000 seconds
         - 33 minutes
         - 20 seconds
+
+        After that we can the access the data set in the session
          */
         session.setMaxInactiveInterval(2000);
 
