@@ -9,6 +9,7 @@
         <module name="JDBCLearning" />
         <module name="SecondServlet" />
         <module name="ServletLearning" />
+        <module name="MVC_Learing" />
         <module name="JUnit5" />
       </profile>
     </annotationProcessing>
