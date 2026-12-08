@@ -38,4 +38,8 @@ public class AlienRepository {
 
     }
 
+    public void createAlien(Alien a1){
+        aliens.add(a1);
+    }
+
 }

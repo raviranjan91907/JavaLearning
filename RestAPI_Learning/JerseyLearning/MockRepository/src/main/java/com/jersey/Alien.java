@@ -32,4 +32,13 @@ public class Alien {
     public void setName(String name) {
         this.name = name;
     }
+
+    @Override
+    public String toString() {
+        return "Alien{" +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                ", points=" + points +
+                '}';
+    }
 }

@@ -1,8 +1,7 @@
 package com.jersey;
 
-import jakarta.ws.rs.GET;
-import jakarta.ws.rs.Path;
-import jakarta.ws.rs.Produces;
+import jakarta.annotation.PostConstruct;
+import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 
 import java.util.*;
@@ -10,12 +9,31 @@ import java.util.*;
 @Path("resource")
 public class AlienResource {
 
+    AlienRepository repo=new AlienRepository();
+
     @GET
     @Produces(MediaType.APPLICATION_XML)
     public List<Alien> getData(){
-        AlienRepository alien=new AlienRepository();
+        System.out.println("This is alien");
+        return repo.getAliens();
 
-        return alien.getAliens();
+    }
 
+    @GET
+    @Path("alien/{id}")
+    @Produces(MediaType.APPLICATION_XML)
+    public Alien getAlien(@PathParam("id") int id){
+        return repo.getAlien(id);
+    }
+
+
+    @POST
+    @Path("alien")
+    public Alien createAlien(Alien a1){
+
+        System.out.println(a1);
+
+        repo.createAlien(a1);
+        return a1;
     }
 }
