@@ -20,9 +20,23 @@ public class AlienResource {
     }
 
     @GET
-    @Path("alien/{id}")
+    @Path("alienXML/{id}")
     @Produces(MediaType.APPLICATION_XML)
-    public Alien getAlien(@PathParam("id") int id){
+    public Alien getAlienXML(@PathParam("id") int id){
+        return repo.getAlien(id);
+    }
+
+    @GET
+    @Path("alienJSON/{id}")
+    @Produces(MediaType.APPLICATION_JSON)
+    public Alien getAlienJSON(@PathParam("id") int id){
+        return repo.getAlien(id);
+    }
+
+    @GET
+    @Path("alienJSONandXML/{id}")
+    @Produces({MediaType.APPLICATION_JSON,MediaType.APPLICATION_XML})
+    public Alien getAlienJSONandXML(@PathParam("id") int id){
         return repo.getAlien(id);
     }
 
