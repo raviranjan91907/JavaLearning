@@ -110,4 +110,18 @@ public class SqlRepo {
 
     }
 
+    public void deleteStudent(int id){
+        String sqlQuery="Delete from StudentInfo where StudentRollno=?";
+        try{
+            PreparedStatement pStatement=con.prepareStatement(sqlQuery);
+            pStatement.setInt(1,id);
+            pStatement.executeUpdate();
+        }
+        catch(Exception e){
+            System.out.println(e);
+        }
+    }
+
+
+
 }

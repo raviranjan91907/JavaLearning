@@ -50,4 +50,17 @@ public class StudentController {
         return s;
     }
 
+    @DELETE
+    @Path("Delete/{id}")
+    @Produces({MediaType.APPLICATION_XML,MediaType.APPLICATION_JSON})
+    @Consumes({MediaType.APPLICATION_XML,MediaType.APPLICATION_JSON})
+    public Student DeleteStudent(@PathParam("id") int id){
+        Student s=database.getStudent(id);
+        if(s.getRollNo()!=0){
+            database.deleteStudent(id);
+        }
+
+        return s;
+    }
+
 }
