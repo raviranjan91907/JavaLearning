@@ -5,13 +5,13 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.*;
+import java.util.concurrent.ExecutionException;
 
 public class SqlRepo {
 
     final private MySqlUtil util=new MySqlUtil();
     final private Connection con=util.getConnection();
 
-    private List<Student> st=new ArrayList<>();
 
     private static SqlRepo obj;
 
@@ -27,6 +27,22 @@ public class SqlRepo {
     }
 
     public List<Student> getStudents(){
+        List<Student> st=new ArrayList<>();
+        String sqlQuery="Select * from StudentInfo";
+        try{
+            PreparedStatement pStatement=con.prepareStatement(sqlQuery);
+            ResultSet rs=pStatement.executeQuery();
+            while(rs.next()){
+                Student s=new Student();
+                s.setRollNo(rs.getInt(1));
+                s.setStudentName(rs.getString(2));
+                s.setMarks(rs.getInt(3));
+                st.add(s);
+            }
+        }
+        catch(Exception e){
+            System.out.println(e);
+        }
         return st;
     }
 
@@ -75,7 +91,23 @@ public class SqlRepo {
             System.out.println(e);
         }
 
-        st.add(s);
+    }
+
+    public void updateStudent(Student s){
+        String sqlQuery="Update StudentInfo Set StudentName=?, StudentMarks=? Where StudentRollNo=?";
+
+        try {
+            PreparedStatement pStatement = con.prepareStatement(sqlQuery);
+            pStatement.setString(1,s.getStudentName());
+            pStatement.setInt(2,s.getMarks());
+            pStatement.setInt(3,s.getRollNo());
+
+            pStatement.executeUpdate();
+        }
+        catch(Exception e){
+            System.out.println(e);
+        }
+
     }
 
 }

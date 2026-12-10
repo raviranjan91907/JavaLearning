@@ -21,6 +21,8 @@ public class StudentController {
 
     @POST
     @Path("addStudent")
+    @Produces({MediaType.APPLICATION_XML,MediaType.APPLICATION_JSON})
+    @Consumes({MediaType.APPLICATION_XML,MediaType.APPLICATION_JSON})
     public Student addStudent(Student s){
         database.addStudent(s);
         return s;
@@ -31,6 +33,21 @@ public class StudentController {
     @Produces({MediaType.APPLICATION_XML,MediaType.APPLICATION_JSON})
     public Student getStudent(@PathParam("id") int id){
         return database.getStudent(id);
+    }
+
+    @PUT
+    @Path("update")
+    @Produces({MediaType.APPLICATION_XML,MediaType.APPLICATION_JSON})
+    @Consumes({MediaType.APPLICATION_XML,MediaType.APPLICATION_JSON})
+    public Student updateStudent(Student s){
+        if(database.getStudent(s.getRollNo()).getRollNo()==0){
+            database.addStudent(s);
+        }
+        else{
+            database.updateStudent(s);
+        }
+
+        return s;
     }
 
 }
